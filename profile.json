@@ -1,0 +1,283 @@
+{
+ "editors": [
+  {
+   "id": "ED_CONTROLLER_ST",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0-1",
+     "names": {
+      "0": "Not Connected",
+      "1": "Connected"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_trend",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0-3",
+     "names": {
+      "0": "No Data",
+      "1": "Down",
+      "2": "Steady",
+      "3": "Up"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_usd",
+   "ranges": [
+    {
+     "uom": "56",
+     "min": -100,
+     "max": 1000,
+     "step": 0.01,
+     "prec": 2
+    }
+   ]
+  },
+  {
+   "id": "gp_text",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0",
+     "names": {
+      "0": "None"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_station_st",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0-9",
+     "names": {
+      "0": "No Key Entered",
+      "1": "Waiting Until 8 AM Or 5 PM",
+      "2": "Price Found",
+      "3": "No Station Has A Price",
+      "4": "Google Refused The Key",
+      "5": "Google Daily Limit Reached",
+      "6": "Cannot Reach Google",
+      "7": "Enter Your ZIP Code",
+      "8": "Plugin Limit Reached",
+      "9": "Call Counter Unreadable"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_live",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0-2",
+     "names": {
+      "0": "None",
+      "1": "Station",
+      "2": "Address"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_source",
+   "ranges": [
+    {
+     "uom": "25",
+     "subset": "0-1",
+     "names": {
+      "0": "None",
+      "1": "Google Maps"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gp_mi",
+   "ranges": [
+    {
+     "uom": "116",
+     "min": 0,
+     "max": 10000,
+     "step": 0.1,
+     "prec": 1
+    }
+   ]
+  },
+  {
+   "id": "gp_hours",
+   "ranges": [
+    {
+     "uom": "20",
+     "min": 0,
+     "max": 100000,
+     "step": 1,
+     "prec": 0
+    }
+   ]
+  },
+  {
+   "id": "gp_usd_count",
+   "ranges": [
+    {
+     "uom": "56",
+     "min": 0,
+     "max": 100000,
+     "step": 1,
+     "prec": 0
+    }
+   ]
+  }
+ ],
+ "nodedefs": [
+  {
+   "id": "controller",
+   "name": "GasPrices",
+   "icon": "GenericCtl",
+   "properties": [
+    {
+     "id": "ST",
+     "name": "Status",
+     "editor": "ED_CONTROLLER_ST"
+    }
+   ],
+   "cmds": {
+    "sends": [],
+    "accepts": [
+     {
+      "id": "REFRESH",
+      "name": "Update Now",
+      "native": "false"
+     },
+     {
+      "id": "RESTART",
+      "name": "Restart Plugin",
+      "native": "false"
+     }
+    ]
+   },
+   "links": {
+    "ctl": [],
+    "rsp": []
+   }
+  },
+  {
+   "id": "station",
+   "name": "Cheapest Station",
+   "icon": "Sensor",
+   "properties": [
+    {
+     "id": "ST",
+     "name": "Status",
+     "editor": "gp_station_st"
+    },
+    {
+     "id": "GV1",
+     "name": "Price Per Gallon ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV2",
+     "name": "Station",
+     "editor": "gp_live"
+    },
+    {
+     "id": "GV3",
+     "name": "Address",
+     "editor": "gp_live"
+    },
+    {
+     "id": "GV4",
+     "name": "Miles Away",
+     "editor": "gp_mi"
+    },
+    {
+     "id": "GV5",
+     "name": "Price Age",
+     "editor": "gp_hours"
+    },
+    {
+     "id": "GV6",
+     "name": "Source",
+     "editor": "gp_source"
+    },
+    {
+     "id": "GV7",
+     "name": "Lookups This Month",
+     "editor": "gp_usd_count"
+    }
+   ],
+   "cmds": {
+    "sends": [],
+    "accepts": []
+   },
+   "links": {
+    "ctl": [],
+    "rsp": []
+   }
+  },
+  {
+   "id": "fuel",
+   "name": "Fuel",
+   "icon": "Sensor",
+   "properties": [
+    {
+     "id": "ST",
+     "name": "Price",
+     "editor": "gp_trend"
+    },
+    {
+     "id": "GV1",
+     "name": "Price Per Gallon ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV2",
+     "name": "Change In A Week ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV3",
+     "name": "Change In A Month ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV4",
+     "name": "Change In A Year ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV5",
+     "name": "U.S. Average ($)",
+     "editor": "gp_usd"
+    },
+    {
+     "id": "GV6",
+     "name": "Area",
+     "editor": "gp_text"
+    },
+    {
+     "id": "GV7",
+     "name": "Week Of",
+     "editor": "gp_text"
+    }
+   ],
+   "cmds": {
+    "sends": [],
+    "accepts": []
+   },
+   "links": {
+    "ctl": [],
+    "rsp": []
+   }
+  }
+ ]
+}
