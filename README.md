@@ -12,8 +12,6 @@ In eisy-ui open Plugins, add a Store plugin, and pick **Gas Prices** (author mac
 
 ## How it works
 
- work.
-
 **Area covered:** The average for your state or region, not one county or station. Set **area** to another state, or US, to change it.
 
 The cheapest station is searched near your ZIP code.
