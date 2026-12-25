@@ -4,6 +4,8 @@ See the cheapest regular, midgrade, premium and diesel near your ZIP code, with 
 
 **About the Google key:** Google asks for billing details and a card. The plugin never makes more than 4 lookups a day or 100 a month, well under Google's free 1,000. Without a Google key the averages still work.
 
+![The Regular Gas node on the eisy](gas_prices_node.png)
+
 ## Get it
 
 In eisy-ui open Plugins, add a Store plugin, and pick **Gas Prices** (author macjeff). 7-day free trial, then $5.
