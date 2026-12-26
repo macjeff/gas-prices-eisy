@@ -78,3 +78,11 @@ Keep the key private. Do not post it or send it to anyone.
 United States only. Station data: Google Maps. Averages: U.S. Energy Information Administration. This product uses the EIA API but is not endorsed or certified by the EIA.
 
 FULLY COMPATIBLE WITH NEW EISY PLUGINS.
+
+## Changelog
+
+**1.0.1 - 12/25/2026**
+- A message you cleared no longer comes back, and reaching the lookup limit no longer puts a message on the page (Status still says it).
+
+**1.0.0 - 12/25/2026**
+- First release.

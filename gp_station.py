@@ -206,6 +206,10 @@ def keep(ctl, state):
 def page(ctl):
     """The page message for a station problem, beside the price message."""
     text = getattr(ctl, '_station_note', '')
+    # post a message once: one the user has cleared must not come back
+    if text == getattr(ctl, '_station_posted', None):
+        return
+    ctl._station_posted = text
     try:
         if text:
             ctl.poly.Notices['station'] = text
@@ -229,7 +233,8 @@ def update(ctl):
         elif (stop := allowed(ctl)):
             state, note = stop[0], 'Cheapest station: %s. The averages keep working.' % stop[1]
             keep(ctl, state)
-            ctl._station_note = note
+            # reaching our own limit is normal: Status says it, no page message
+            ctl._station_note = '' if state == CAPPED else note
             page(ctl)
             return
         else:
